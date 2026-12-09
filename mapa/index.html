@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mapa do Produto · Produto Lucrativo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%239DFF3A'/%3E%3Crect x='22' y='58' width='15' height='20' rx='3' fill='%230E100D'/%3E%3Crect x='42.5' y='43' width='15' height='35' rx='3' fill='%230E100D'/%3E%3Crect x='63' y='26' width='15' height='52' rx='3' fill='%230E100D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+body{background:var(--dark);color:#f4f7f0}
+main{min-height:100vh}
+.wrap{max-width:680px;width:100%}
+.tela{display:none}
+.tela.ativa{display:block;animation:entra .25s ease}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tag{display:inline-flex;gap:10px;align-items:center;border:1px solid #3a4034;border-radius:99px;padding:8px 16px;font-size:15px;color:#e9f0e2;margin-bottom:22px}
+.tag i{width:9px;height:9px;border-radius:50%;background:var(--neon)}
+.btn{border:0;cursor:pointer}
+.btn.sec{background:transparent;border:2px solid #3a4034;color:#f4f7f0}
+.btn.cheio{width:100%}
+.lead b,.caixa p b{color:#f4f7f0}
+.passos-intro{display:grid;gap:12px;margin:28px 0 30px;padding:0;list-style:none}
+.passos-intro li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start;color:var(--muted-d)}
+.passos-intro b{color:#f4f7f0}
+.n{width:32px;height:32px;border-radius:9px;background:var(--neon);color:#0b1206;font:800 15px/1 Archivo,sans-serif;display:grid;place-items:center}
+/* pergunta */
+.topo{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted-d);margin-bottom:10px}
+.topo b{color:var(--neon);font-weight:600}
+.barra{height:6px;background:#2a2f26;border-radius:99px;overflow:hidden;margin-bottom:clamp(28px,5vw,44px)}
+.barra i{display:block;height:100%;width:0;background:var(--neon);border-radius:99px;transition:width .3s ease}
+.q h1{font-size:clamp(26px,4.2vw,38px);margin-bottom:12px}
+.dica{color:var(--muted-d);font-size:15px;margin-bottom:20px}
+textarea,input[type=email]{width:100%;border-radius:12px;border:1px solid #3a4034;background:#171a15;color:#f4f7f0;font:17px/1.5 Inter,sans-serif;padding:16px}
+textarea{min-height:150px;resize:vertical}
+input[type=email]{height:56px;padding:0 16px}
+textarea::placeholder{color:#7d8676}
+textarea:focus,input:focus{outline:none;border-color:var(--neon);box-shadow:0 0 0 3px rgba(157,255,58,.25)}
+.opcoes{display:grid;gap:10px}
+.opcoes button{display:flex;align-items:center;gap:12px;text-align:left;min-height:56px;padding:12px 16px;border-radius:12px;border:1px solid #3a4034;background:#171a15;color:#f4f7f0;font:500 17px/1.3 Inter,sans-serif;cursor:pointer}
+.opcoes button::before{content:"";flex:none;width:20px;height:20px;border-radius:6px;border:2px solid #5b6157}
+.opcoes button[aria-pressed=true]{border-color:var(--neon);background:#1d2418}
+.opcoes button[aria-pressed=true]::before{background:var(--neon);border-color:var(--neon);box-shadow:inset 0 0 0 3px #1d2418}
+.opcoes.unica button::before{border-radius:50%}
+.nav{display:flex;gap:12px;margin-top:22px}
+.nav .btn{flex:1}
+.nav .voltar{flex:0 0 auto;padding:0 20px}
+.aviso{color:#ff9d91;font-size:14px;margin-top:10px;min-height:20px}
+/* revisão */
+.parte-rev{margin-top:28px}
+.parte-rev h2{font-size:18px;color:var(--neon);margin-bottom:10px}
+.item{background:#171a15;border:1px solid #2a2f26;border-radius:14px;padding:16px;margin-bottom:10px}
+.item p.pq{font-size:14px;color:var(--muted-d);margin-bottom:6px}
+.item p.rp{white-space:pre-wrap;overflow-wrap:anywhere}
+.item button{background:none;border:0;color:var(--neon);font:600 14px Inter,sans-serif;padding:8px 0 0;cursor:pointer;min-height:36px}
+.fixo{position:sticky;bottom:0;padding:16px 0 calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--dark) 30%)}
+/* processando */
+.proc{min-height:60vh;display:grid;place-content:center;text-align:center;gap:22px}
+.anel{width:72px;height:72px;margin:0 auto;border-radius:50%;border:5px solid #2a2f26;border-top-color:var(--neon);animation:gira .9s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.etapas{list-style:none;padding:0;margin:0;display:grid;gap:10px;text-align:left;color:#5b6157;font-size:16px}
+.etapas li{display:flex;gap:10px;align-items:center;transition:color .3s}
+.etapas li::before{content:"";width:18px;height:18px;border-radius:50%;border:2px solid currentColor;flex:none}
+.etapas li.feito{color:#f4f7f0}
+.etapas li.feito::before{background:var(--neon);border-color:var(--neon)}
+/* parabéns */
+.selo{width:88px;height:88px;border-radius:24px;background:var(--neon);display:grid;place-items:center;margin-bottom:24px;animation:pula .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pula{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.trilha{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:26px 0 8px}
+.trilha i{height:8px;border-radius:99px;background:#2a2f26}
+.trilha i:first-child{background:var(--neon)}
+.trilha-txt{font-size:14px;color:var(--muted-d)}
+.caixa{background:#171a15;border:1px solid #2a2f26;border-radius:16px;padding:clamp(20px,3vw,28px);margin-top:26px}
+.caixa h2{font-size:clamp(20px,2.4vw,24px);margin-bottom:8px}
+.caixa p{color:var(--muted-d)}
+.caixa label{display:block;font:600 14px Inter,sans-serif;color:#e9f0e2;margin:18px 0 6px}
+.caixa.destaque{border:2px solid var(--neon)}
+.acoes{display:grid;gap:12px;margin-top:20px}
+.ok{color:var(--neon);font-size:14px;min-height:20px;margin-top:8px;text-align:center}
+details{margin-top:14px}
+summary{cursor:pointer;color:var(--muted-d);font-size:15px}
+pre{white-space:pre-wrap;word-break:break-word;background:#0e100d;border:1px solid #2a2f26;border-radius:12px;padding:16px;font:14px/1.5 ui-monospace,Menlo,monospace;color:#d9e0d2;max-height:320px;overflow:auto;margin-top:12px}
+.pos{display:none}html.depois .pre{display:none}html.depois .pos{display:revert}
+.refazer{background:none;border:0;color:var(--muted-d);text-decoration:underline;font:15px Inter,sans-serif;cursor:pointer;margin-top:26px;padding:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>
+/* A partir de 15/12/2026 às 20h (Bahia) some a menção ao lançamento; a comunidade continua. */
+try { if (Date.now() >= new Date("2026-12-15T20:00:00-03:00").getTime()) document.documentElement.classList.add("depois"); } catch (e) {}
+</script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2138700596745927');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2138700596745927&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+<main class="band dark">
+<div class="wrap">
+  <div class="brand"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#9DFF3A"/><rect x="22" y="58" width="15" height="20" rx="3" fill="#0E100D"/><rect x="42.5" y="43" width="15" height="35" rx="3" fill="#0E100D"/><rect x="63" y="26" width="15" height="52" rx="3" fill="#0E100D"/></svg><span>Produto <b>Lucrativo</b></span></div>
+
+  <!-- INÍCIO -->
+  <section class="tela ativa" id="t-inicio">
+    <div class="tag"><i></i>Mapa do Produto</div>
+    <h1 style="max-width:16ch"><span id="saudacao">Vamos descobrir</span> o produto que já está <span class="hl">dentro do que você sabe</span>.</h1>
+    <ul class="passos-intro">
+      <li><span class="n">1</span><span><b>Responda 15 perguntas</b>, uma de cada vez. Não precisa escrever bonito: quanto mais real, melhor.</span></li>
+      <li><span class="n">2</span><span><b>Confira suas respostas</b> antes de finalizar.</span></li>
+      <li><span class="n">3</span><span><b>Copie seu prompt pronto</b>, com as suas respostas dentro, e gere 3 ideias de produto na IA.</span></li>
+    </ul>
+    <button class="btn cheio" id="comecar" style="max-width:360px">Começar</button>
+    <p class="note" id="nota-inicio">Leva uns 15 minutos. Suas respostas ficam salvas neste aparelho se você parar no meio.</p>
+  </section>
+
+  <!-- PERGUNTA -->
+  <section class="tela q" id="t-pergunta">
+    <div class="topo"><b id="parte"></b><span id="contador"></span></div>
+    <div class="barra"><i id="progresso"></i></div>
+    <h1 id="titulo" tabindex="-1"></h1>
+    <p class="dica" id="dica"></p>
+    <div id="campo"></div>
+    <p class="aviso" id="aviso" role="alert"></p>
+    <div class="nav">
+      <button class="btn sec voltar" id="voltar" aria-label="Voltar">←</button>
+      <button class="btn" id="proxima">Próxima</button>
+    </div>
+  </section>
+
+  <!-- REVISÃO -->
+  <section class="tela" id="t-revisao">
+    <div class="tag"><i></i>Última conferida</div>
+    <h1 tabindex="-1" id="titulo-rev">Confira suas respostas.</h1>
+    <p class="lead" style="margin-top:14px">É com elas que a IA vai pensar nas suas ideias. Quanto mais fiel à sua realidade, melhores as ideias. Se quiser mudar alguma coisa, toque em <b>Editar</b>.</p>
+    <div id="lista-rev"></div>
+    <div class="fixo"><button class="btn cheio" id="confirmar">Está tudo certo, finalizar</button></div>
+  </section>
+
+  <!-- PROCESSANDO -->
+  <section class="tela" id="t-processando">
+    <div class="proc" role="status" aria-live="polite">
+      <div class="anel" aria-hidden="true"></div>
+      <h1 style="font-size:clamp(24px,4vw,32px)">Montando o seu Mapa…</h1>
+      <ul class="etapas" id="etapas">
+        <li>Juntando o que você sabe</li>
+        <li>Organizando o que as pessoas te pedem</li>
+        <li>Colocando o seu público no centro</li>
+        <li>Preparando o seu prompt</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PARABÉNS + COPIAR PROMPT + COMUNIDADE -->
+  <section class="tela" id="t-parabens">
+    <div class="selo" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#0b1206" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h1 tabindex="-1" id="titulo-par"><span id="parabens">Parabéns!</span> <span class="hl">Você concluiu o primeiro passo.</span></h1>
+    <p class="lead" style="margin-top:16px">Você acabou de fazer o que a maioria nunca faz: parar e olhar para o que já sabe como algo que pode virar produto. <b>Essa é a etapa 1 do caminho: identificar a oportunidade.</b></p>
+    <div class="trilha" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="trilha-txt">Etapa 1 de 6 concluída</p>
+
+    <div class="caixa">
+      <span class="n" style="margin-bottom:12px">1</span>
+      <h2>Copie o seu prompt</h2>
+      <p>Ele já está com as suas 15 respostas. Depois é só colar no ChatGPT (ou no Claude), enviar e receber suas 3 ideias de produto.</p>
+      <div class="acoes">
+        <button class="btn cheio" id="copiar">Copiar meu prompt</button>
+      </div>
+      <p class="ok" id="ok" role="status"></p>
+      <details>
+        <summary>Ver o texto completo</summary>
+        <pre id="prompt"></pre>
+      </details>
+    </div>
+
+    <div class="caixa destaque">
+      <span class="n" style="margin-bottom:12px">2</span>
+      <h2>Entre na comunidade e conte sua ideia</h2>
+      <p style="margin-bottom:10px">Gerou suas ideias no ChatGPT? Conta pra gente na comunidade qual foi a sua. Quero ver!</p>
+      <p class="pre">A comunidade é gratuita. Lá eu te ajudo a escolher qual ideia começar e compartilho conteúdos e bastidores para você tirar seu produto do papel. E é lá que o <b>Produto Lucrativo</b> abre primeiro, no dia <b>15/12, às 20h</b>: o passo a passo para criar seu produto digital em 40 minutos a partir das perguntas dos seus clientes.</p>
+      <p class="pos">A comunidade é gratuita. Lá eu te ajudo a escolher qual ideia começar e compartilho conteúdos e bastidores para você tirar seu produto do papel. É só entrar.</p>
+      <div class="acoes"><a class="btn cheio" href="https://chat.whatsapp.com/FLBD84uKXpvIlHU1VbiHrk" target="_blank" rel="noopener">Entrar na comunidade</a></div>
+    </div>
+    <button class="refazer" id="refazer">Refazer o Mapa do zero</button>
+  </section>
+</div>
+</main>
+<footer><span>Produto Lucrativo · um produto NDL · Rodrigo Cruz · 2026</span><span>@head_rodri</span></footer>
+
+<script>
+{
+/* ===== CONFIGURAÇÃO ===== */
+const CONFIG = {
+  urlPlanilha: "https://script.google.com/macros/s/AKfycbwapAwYMZppXtdIIUuDviLk1kKEcc8_eW6aDaE9W5_2jDWiMLQHASDNXQHwiFuNxPkl/exec",
+  produto: "mapa-respostas"           // identifica as respostas na planilha
+};
+/* ======================== */
+
+const PARTES = ["Parte 1 · O que você sabe", "Parte 2 · O que as pessoas te pedem", "Parte 3 · Para quem e de que jeito"];
+const PERGUNTAS = [
+  {p:0, t:"Qual é a sua profissão e há quanto tempo você trabalha nela?", ex:"Ex.: Sou fisioterapeuta há 8 anos, atendo em clínica e domicílio."},
+  {p:0, t:"Quais resultados você entrega que seus clientes mais valorizam?", ex:"Ex.: Paciente volta a dormir sem dor nas costas em poucas semanas."},
+  {p:0, t:"O que você faz com facilidade que outras pessoas acham difícil?", ex:"Ex.: Explicar exames de um jeito que qualquer pessoa entende."},
+  {p:0, t:"Sobre qual assunto você conseguiria falar por uma hora sem preparar nada?", ex:"Ex.: Postura no trabalho, home office e dor no pescoço."},
+  {p:0, t:"Quais formações e experiências fazem você ser bom nisso?", ex:"Ex.: Pós em ortopedia, 3 anos em clínica de RPG, já dei palestras em empresas."},
+  {p:1, t:"Quais perguntas você responde quase toda semana?", ex:"Ex.: “Posso fazer academia com hérnia?” “Qual travesseiro é melhor?”"},
+  {p:1, t:"Em que amigos, família ou colegas costumam pedir sua ajuda?", ex:"Ex.: Indicar exercícios pra dor nas costas e montar o home office."},
+  {p:1, t:"Quais erros você vê as pessoas cometerem antes de chegar até você?", ex:"Ex.: Ficar meses tomando remédio por conta própria e parar de se mexer."},
+  {p:1, t:"O que seus clientes já tentaram resolver sozinhos e não deu certo?", ex:"Ex.: Vídeos de alongamento no YouTube, sem saber se era o certo para o caso."},
+  {p:1, t:"Que pedido você recebe e não atende, por falta de tempo ou porque é pequeno demais para cobrar uma consulta?", ex:"Ex.: “Me manda uns exercícios pra fazer em casa?”"},
+  {p:2, t:"Quem é a pessoa que você mais gosta de ajudar?", ex:"Ex.: Mulheres de 30 a 45 anos, que trabalham sentadas e não têm tempo pra cuidar da saúde.", dica:"Pense em profissão, idade e momento de vida."},
+  {p:2, t:"Qual é a maior dor ou o maior desejo dessa pessoa hoje, nas palavras dela?", ex:"Ex.: “Eu só queria acordar sem dor e conseguir brincar com meu filho.”"},
+  {p:2, t:"O que essa pessoa já gasta (tempo ou dinheiro) tentando resolver isso?", ex:"Ex.: Massagem todo mês, remédio, cadeira cara que não resolveu."},
+  {p:2, t:"Como você prefere ensinar?", tipo:"multi", op:["Texto (guias, e-books)","Vídeo","Áudio","Materiais prontos (checklists, modelos, planilhas)"], dica:"Pode marcar mais de uma."},
+  {p:2, t:"Quanto tempo por dia você consegue dedicar para criar seu produto?", tipo:"unica", op:["Menos de 30 minutos","Entre 30 minutos e 1 hora","Entre 1 e 2 horas","Mais de 2 horas"]}
+];
+
+const PROMPT_TOPO = `Você é um estrategista de produtos digitais. Abaixo estão minhas respostas ao Mapa do Produto.
+
+Com base SOMENTE nas minhas respostas, sugira 3 ideias de produto digital simples, que eu consiga criar rapidamente.
+
+Para cada ideia, me diga:
+1. Nome provisório
+2. Para quem é
+3. Qual problema resolve, em uma frase
+4. Formato (checklist, guia, mini-curso, modelos, planilha...)
+5. Faixa de preço para começar
+6. Por que essa ideia combina comigo
+
+No final, diga qual das 3 você escolheria para começar e por quê.
+Não invente informações sobre mim. Se faltar algo importante, me pergunte antes.
+
+MINHAS RESPOSTAS:`;
+
+const $ = id => document.getElementById(id);
+const CHAVE = "ndl_mapa_v1";
+const vazio = () => ({ i: 0, r: Array(PERGUNTAS.length).fill(""), revisando: false });
+let estado = vazio();
+try { const s = JSON.parse(localStorage.getItem(CHAVE)); if (s && Array.isArray(s.r) && s.r.length === PERGUNTAS.length) estado = Object.assign(vazio(), s); } catch (e) {}
+const salvar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(estado)); } catch (e) {} };
+const ler = k => { try { return sessionStorage.getItem(k) || localStorage.getItem(k) || ""; } catch (e) { return ""; } };
+const guardar = (k, v) => { try { sessionStorage.setItem(k, v); localStorage.setItem(k, v); } catch (e) {} };
+const completo = () => estado.r.every(x => x && x.trim());
+
+const nome = ler("ndl_nome");
+if (nome) { $("saudacao").textContent = nome + ", vamos descobrir"; $("parabens").textContent = "Parabéns, " + nome + "!"; }
+
+function mostrar(id, foco) {
+  document.querySelectorAll(".tela").forEach(t => t.classList.toggle("ativa", t.id === id));
+  window.scrollTo(0, 0);
+  if (foco) $(foco).focus({ preventScroll: true });
+}
+
+const feitas = estado.r.filter(x => x && x.trim()).length;
+if (feitas > 0 && feitas < PERGUNTAS.length) { $("comecar").textContent = "Continuar de onde parei"; $("nota-inicio").textContent = "Você já respondeu " + feitas + " de 15. Suas respostas estão salvas."; }
+if (feitas === PERGUNTAS.length) $("comecar").textContent = "Conferir minhas respostas";
+
+$("comecar").onclick = () => {
+  if (completo()) return revisao();
+  const primeira = estado.r.findIndex(x => !x || !x.trim());
+  estado.i = primeira < 0 ? 0 : primeira;
+  pergunta();
+};
+
+function pergunta() {
+  const q = PERGUNTAS[estado.i];
+  $("parte").textContent = PARTES[q.p];
+  $("contador").textContent = (estado.i + 1) + " de " + PERGUNTAS.length;
+  $("progresso").style.width = (estado.i / PERGUNTAS.length * 100) + "%";
+  $("titulo").textContent = (estado.i + 1) + ". " + q.t;
+  $("dica").textContent = q.dica || "Responda do seu jeito, com exemplos reais.";
+  $("aviso").textContent = "";
+  $("voltar").style.visibility = (estado.i === 0 || estado.revisando) ? "hidden" : "visible";
+  $("proxima").textContent = estado.revisando ? "Salvar e voltar para a conferência" : (estado.i === PERGUNTAS.length - 1 ? "Finalizar" : "Próxima");
+
+  const campo = $("campo"); campo.innerHTML = "";
+  if (q.tipo) {
+    const marcadas = estado.r[estado.i] ? estado.r[estado.i].split("; ") : [];
+    const box = document.createElement("div");
+    box.className = "opcoes" + (q.tipo === "unica" ? " unica" : "");
+    q.op.forEach(o => {
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = o;
+      b.setAttribute("aria-pressed", marcadas.includes(o) ? "true" : "false");
+      b.onclick = () => {
+        const estava = b.getAttribute("aria-pressed") === "true";
+        if (q.tipo === "unica") box.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", "false"));
+        b.setAttribute("aria-pressed", q.tipo === "multi" && estava ? "false" : "true");
+        estado.r[estado.i] = [...box.querySelectorAll("[aria-pressed=true]")].map(x => x.textContent).join("; ");
+        salvar(); $("aviso").textContent = "";
+      };
+      box.appendChild(b);
+    });
+    campo.appendChild(box);
+  } else {
+    const ta = document.createElement("textarea");
+    ta.placeholder = q.ex; ta.value = estado.r[estado.i] || "";
+    ta.setAttribute("aria-labelledby", "titulo");
+    ta.oninput = () => { estado.r[estado.i] = ta.value; salvar(); $("aviso").textContent = ""; };
+    campo.appendChild(ta);
+  }
+  mostrar("t-pergunta", "titulo");
+}
+
+$("proxima").onclick = () => {
+  const v = (estado.r[estado.i] || "").trim();
+  const q = PERGUNTAS[estado.i];
+  if (!v) { $("aviso").textContent = q.tipo ? "Escolha uma opção para continuar." : "Escreva sua resposta para continuar. Pode ser curta."; return; }
+  if (!q.tipo && v.length < 3) { $("aviso").textContent = "Escreva um pouco mais, nem que seja uma frase."; return; }
+  if (estado.revisando || estado.i === PERGUNTAS.length - 1) { salvar(); return revisao(); }
+  estado.i++; salvar(); pergunta();
+};
+$("voltar").onclick = () => { if (estado.i > 0) { estado.i--; salvar(); pergunta(); } };
+
+function revisao() {
+  estado.revisando = true; salvar();
+  const lista = $("lista-rev"); lista.innerHTML = "";
+  PARTES.forEach((nomeParte, p) => {
+    const bloco = document.createElement("div"); bloco.className = "parte-rev";
+    const h = document.createElement("h2"); h.textContent = nomeParte; bloco.appendChild(h);
+    PERGUNTAS.forEach((q, k) => {
+      if (q.p !== p) return;
+      const it = document.createElement("div"); it.className = "item";
+      const pq = document.createElement("p"); pq.className = "pq"; pq.textContent = (k + 1) + ". " + q.t;
+      const rp = document.createElement("p"); rp.className = "rp"; rp.textContent = estado.r[k].trim();
+      const ed = document.createElement("button"); ed.type = "button"; ed.textContent = "Editar";
+      ed.setAttribute("aria-label", "Editar resposta " + (k + 1));
+      ed.onclick = () => { estado.i = k; pergunta(); };
+      it.append(pq, rp, ed); bloco.appendChild(it);
+    });
+    lista.appendChild(bloco);
+  });
+  mostrar("t-revisao", "titulo-rev");
+}
+
+$("confirmar").onclick = () => {
+  mostrar("t-processando");
+  const itens = [...document.querySelectorAll("#etapas li")];
+  itens.forEach(li => li.classList.remove("feito"));
+  const rapido = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const passo = rapido ? 150 : 700;
+  itens.forEach((li, k) => setTimeout(() => li.classList.add("feito"), passo * (k + 1)));
+  setTimeout(final, passo * (itens.length + 1));
+};
+
+function textoFinal() {
+  return PROMPT_TOPO + "\n\n" + PERGUNTAS.map((q, k) => (k + 1) + ". " + q.t + "\n" + estado.r[k].trim()).join("\n\n");
+}
+
+function final() {
+  const texto = textoFinal();
+  $("prompt").textContent = texto;
+  $("ok").textContent = "";
+  mostrar("t-parabens", "titulo-par");
+  const assinatura = estado.r.join("|");
+  if (CONFIG.urlPlanilha && estado.enviado !== assinatura) {
+    const dados = new URLSearchParams({ produto: CONFIG.produto, nome, email: ler("ndl_email"), whatsapp: ler("ndl_whatsapp") });
+    PERGUNTAS.forEach((q, k) => dados.append("r" + (k + 1), estado.r[k].trim()));
+    fetch(CONFIG.urlPlanilha, { method: "POST", mode: "no-cors", body: dados }).catch(() => {});
+    estado.enviado = assinatura; salvar();
+  }
+}
+
+function copiaAntiga(texto) {
+  const ta = document.createElement("textarea");
+  ta.value = texto; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  let ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+  ta.remove(); return ok;
+}
+$("copiar").onclick = () => {
+  const texto = textoFinal();
+  const fim = ok => {
+    $("ok").textContent = ok ? "Copiado! Antes de colar no ChatGPT, entre na comunidade aqui embaixo 👇 Se perder o texto, volte nesta página: suas respostas ficam salvas." : "Não consegui copiar sozinho. Abra o texto completo abaixo e copie.";
+    if (ok) { $("copiar").textContent = "Copiado ✓"; setTimeout(() => document.querySelector(".caixa.destaque").scrollIntoView({ behavior: "smooth", block: "center" }), 600); }
+    else document.querySelector("details").open = true;
+  };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(texto).then(() => fim(true), () => fim(copiaAntiga(texto)));
+  else fim(copiaAntiga(texto));
+};
+
+$("refazer").onclick = () => {
+  estado = vazio(); salvar();
+  $("comecar").textContent = "Começar";
+  $("nota-inicio").textContent = "Leva uns 15 minutos. Suas respostas ficam salvas neste aparelho se você parar no meio.";
+  mostrar("t-inicio");
+};
+}
+</script>
+</body>
+</html>

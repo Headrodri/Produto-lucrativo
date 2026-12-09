@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Prompt enviado · Produto Lucrativo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%239DFF3A'/%3E%3Crect x='22' y='58' width='15' height='20' rx='3' fill='%230E100D'/%3E%3Crect x='42.5' y='43' width='15' height='35' rx='3' fill='%230E100D'/%3E%3Crect x='63' y='26' width='15' height='52' rx='3' fill='%230E100D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+body{background:var(--dark)}
+.wrap{max-width:640px}
+.enviado{display:flex;gap:14px;align-items:center;background:#171a15;border:1px solid #2a2f26;border-radius:14px;padding:14px 16px;margin-bottom:30px;color:var(--muted-d);font-size:15px}
+.enviado svg{flex:none}
+.enviado b{color:#f4f7f0;overflow-wrap:anywhere}
+.grupo{background:#171a15;border:2px solid var(--neon);border-radius:18px;padding:clamp(22px,3vw,30px);margin-top:28px}
+.grupo h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:10px}
+.grupo p{color:var(--muted-d);margin-bottom:20px}
+.grupo p b{color:#f4f7f0}
+.grupo .btn{width:100%}
+.ajuda{margin-top:28px;font-size:14px;color:var(--muted-d)}
+.ajuda button{background:none;border:0;padding:0;color:var(--muted-d);text-decoration:underline;font:inherit;cursor:pointer}
+.ok{color:var(--neon);font-size:14px;margin-top:6px;min-height:20px}
+.pos{display:none}html.depois .pre{display:none}html.depois .pos{display:revert}
+</style>
+<script>
+/* A partir de 15/12/2026 às 20h (Bahia) some a menção ao lançamento; a comunidade continua. */
+try { if (Date.now() >= new Date("2026-12-15T20:00:00-03:00").getTime()) document.documentElement.classList.add("depois"); } catch (e) {}
+</script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2138700596745927');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2138700596745927&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+<main class="band dark" style="min-height:100vh">
+  <div class="wrap">
+    <div class="brand"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#9DFF3A"/><rect x="22" y="58" width="15" height="20" rx="3" fill="#0E100D"/><rect x="42.5" y="43" width="15" height="35" rx="3" fill="#0E100D"/><rect x="63" y="26" width="15" height="52" rx="3" fill="#0E100D"/></svg><span>Produto <b>Lucrativo</b></span></div>
+
+    <div class="enviado" role="status">
+      <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="7" fill="#9DFF3A"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#0b1206" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Seu prompt está a caminho de <b id="email">seu e-mail</b>.</span>
+    </div>
+
+    <h1 style="max-width:17ch"><span id="ola">Agora falta</span> <span class="hl">só um passo.</span></h1>
+    <p class="lead" style="margin-top:16px">Ter a ideia é o começo. O que faz ela virar produto é ter direção e companhia no caminho.</p>
+
+    <div class="grupo">
+      <h2>Entre na comunidade gratuita</h2>
+      <p class="pre">Lá eu te ajudo a escolher qual ideia começar e compartilho conteúdos e bastidores para você tirar seu produto do papel. E é lá que o <b>Produto Lucrativo</b> abre primeiro, no dia <b>15/12, às 20h</b>: o passo a passo para criar seu produto digital em 40 minutos a partir das perguntas dos seus clientes.</p>
+      <p class="pos">Lá eu te ajudo a escolher qual ideia começar e compartilho conteúdos e bastidores para você tirar seu produto do papel. É só entrar.</p>
+      <a class="btn" href="https://chat.whatsapp.com/FLBD84uKXpvIlHU1VbiHrk">Entrar na comunidade</a>
+    </div>
+
+    <p class="ajuda">O e-mail não chegou em 5 minutos? Olhe a caixa de spam e a aba Promoções. Se não estiver lá, <button type="button" id="copiar">copie seu prompt por aqui</button>.</p>
+    <p class="ok" id="ok" role="status"></p>
+  </div>
+</main>
+<footer><span>Produto Lucrativo · um produto NDL · Rodrigo Cruz · 2026</span><span>@head_rodri</span></footer>
+<script>
+{
+  const ler = k => { try { return sessionStorage.getItem(k) || localStorage.getItem(k) || ""; } catch (e) { return ""; } };
+  const nome = ler("ndl_nome"), email = ler("ndl_email"), prompt = ler("ndl_prompt");
+  if (nome) document.getElementById("ola").textContent = nome + ", agora falta";
+  if (email) document.getElementById("email").textContent = email;
+  if (!prompt) document.querySelector(".ajuda").innerHTML = "O e-mail não chegou em 5 minutos? Olhe a caixa de spam e a aba Promoções.";
+  const btn = document.getElementById("copiar");
+  if (btn) btn.onclick = () => {
+    const fim = ok => { document.getElementById("ok").textContent = ok ? "Prompt copiado! Agora é só colar no ChatGPT e enviar." : "Não consegui copiar. Me chama na comunidade que eu te ajudo."; };
+    const antigo = () => { const t = document.createElement("textarea"); t.value = prompt; t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); t.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (e) {} t.remove(); return ok; };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(prompt).then(() => fim(true), () => fim(antigo()));
+    else fim(antigo());
+  };
+}
+</script>
+</body>
+</html>
